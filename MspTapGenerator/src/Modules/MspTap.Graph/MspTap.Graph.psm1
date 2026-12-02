@@ -222,7 +222,7 @@ function Get-TapPolicy {
         $s = Get-GraphErrorSummary $_
         Write-AppLog -Level Warning -Category Policy -Message "TAP policy not readable: $s"
         [pscustomobject]@{ Status = 'Unknown'; IsUsableOnce = $false; MinLifetime = 0; MaxLifetime = 0; DefaultLifetime = 0; DefaultLength = 0
-            AllUsers = $true; TargetNote = 'Unknown'; Detail = "Policy could not be read ($s). Sign in with $script:PolicyReadScope to enable policy checks." }
+            AllUsers = $true; TargetNote = 'Unknown'; Detail = "Policy could not be read ($s). Policy checks (lifetime range, one-time-only) are skipped. Needs the $script:PolicyReadScope permission consented in this tenant AND an admin role that can read the Authentication methods policy (for example Global Reader or Authentication Policy Administrator)." }
     }
 }
 

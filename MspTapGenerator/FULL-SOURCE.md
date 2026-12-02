@@ -957,7 +957,7 @@ function Get-TapPolicy {
         $s = Get-GraphErrorSummary $_
         Write-AppLog -Level Warning -Category Policy -Message "TAP policy not readable: $s"
         [pscustomobject]@{ Status = 'Unknown'; IsUsableOnce = $false; MinLifetime = 0; MaxLifetime = 0; DefaultLifetime = 0; DefaultLength = 0
-            AllUsers = $true; TargetNote = 'Unknown'; Detail = "Policy could not be read ($s). Sign in with $script:PolicyReadScope to enable policy checks." }
+            AllUsers = $true; TargetNote = 'Unknown'; Detail = "Policy could not be read ($s). Policy checks (lifetime range, one-time-only) are skipped. Needs the $script:PolicyReadScope permission consented in this tenant AND an admin role that can read the Authentication methods policy (for example Global Reader or Authentication Policy Administrator)." }
     }
 }
 
@@ -1425,7 +1425,7 @@ namespace MspTap
             <Grid>
               <ToggleButton Template="{StaticResource ComboToggle}" Focusable="False" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ClickMode="Press"/>
               <ContentPresenter IsHitTestVisible="False" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Left"
-                                Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" TextElement.Foreground="{DynamicResource Brush.Text}"/>
+                                Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" TextElement.Foreground="{DynamicResource Brush.Text}"/>
               <TextBox x:Name="PART_EditableTextBox" Visibility="Hidden" Margin="0,0,24,0" Background="Transparent" BorderThickness="0" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"/>
               <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
                 <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="280" Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="3">
@@ -2957,6 +2957,7 @@ Run tests on their own: `Invoke-Pester .\tests`
 |---|---|
 | `Assembly with same name is already loaded` (Microsoft.Graph.Authentication) | More than one Graph SDK version is installed, or this window already loaded a different one. Run `.\Install-Prerequisites.ps1` (it aligns all five modules to one version), then start the app from a **new** `pwsh -NoProfile` window. Add `-RemoveOtherGraphVersions` to clean up old versions (this affects your other Graph scripts). |
 | One-time use is ticked and greyed out | The tenant's TAP policy has "Require one-time use" = Yes. Every pass in that tenant is one-time. To allow reusable passes, set it to No in Entra admin centre > Protection > Authentication methods > Temporary Access Pass, then click **Refresh policy** on the Dashboard. |
+| Warning: `Policy could not be read (Forbidden)` or `Could not read the signed-in admin's directory roles` | Warnings only. The app still works but skips the policy/role checks, so Graph rejects a bad lifetime at creation time instead. Check the Dashboard for a missing `Policy.Read.All` / `Directory.Read.All` tick (needs admin consent in that tenant), and that the admin has a role able to read the Authentication methods policy (Global Reader, Authentication Policy Administrator). |
 | Window never opens / script blocked | `Unblock-File` on the files, or `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`. |
 
 ## Using it
