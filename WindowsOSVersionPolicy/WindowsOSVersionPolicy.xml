@@ -35,9 +35,14 @@
   -->
   <ValidBuildRanges>
     <Range>
-      <Description>Windows 11 24H2 / 25H2</Description>
+      <Description>Windows 11 24H2</Description>
       <LowestVersion>10.0.26100.0</LowestVersion>
       <HighestVersion>10.0.26100.99999</HighestVersion>
+    </Range>
+    <Range>
+      <Description>Windows 11 25H2</Description>
+      <LowestVersion>10.0.26200.0</LowestVersion>
+      <HighestVersion>10.0.26200.99999</HighestVersion>
     </Range>
     <Range>
       <Description>Windows 11 23H2</Description>
