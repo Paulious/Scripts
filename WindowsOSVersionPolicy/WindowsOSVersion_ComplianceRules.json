@@ -1,0 +1,32 @@
+{
+  "Rules": [
+    {
+      "SettingName": "OSBuildNumber",
+      "Operator": "GreaterEquals",
+      "DataType": "Int64",
+      "Operand": 26100,
+      "MoreInfoUrl": "https://support.microsoft.com/windows/update-windows-3c5ae7fc-9fb6-9af1-1984-b5e0412c556a",
+      "RemediationStrings": [
+        {
+          "Language": "en_US",
+          "Title": "This version of Windows is no longer supported.",
+          "Description": "Upgrade to Windows 11 24H2 or later. Open Settings > Windows Update and install the feature update."
+        }
+      ]
+    },
+    {
+      "SettingName": "OSRevision",
+      "Operator": "GreaterEquals",
+      "DataType": "Int64",
+      "Operand": 0,
+      "MoreInfoUrl": "https://support.microsoft.com/windows/update-windows-3c5ae7fc-9fb6-9af1-1984-b5e0412c556a",
+      "RemediationStrings": [
+        {
+          "Language": "en_US",
+          "Title": "Windows is missing recent updates.",
+          "Description": "Open Settings > Windows Update, install all available updates and restart the device."
+        }
+      ]
+    }
+  ]
+}
