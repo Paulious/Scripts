@@ -15,7 +15,7 @@ Two files, both go into Intune:
    - Run script in 64 bit PowerShell: **Yes**
 3. Devices > Compliance > **Policies** > Create policy > Windows 10 and later > Create.
 4. On the Compliance settings page open **Custom Compliance**: set it to Require, pick the script from step 2 and upload the JSON.
-5. Actions for noncompliance: set a grace period (the XML example used 7 days), then assign to a pilot group first.
+5. Actions for noncompliance: set a grace period (7 days is a sensible start), then assign to a pilot group first.
 
 ## Monthly update (AGS)
 
